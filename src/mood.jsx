@@ -54,10 +54,12 @@ export function MoodProvider({ children }) {
 
   const setMood = useCallback((m) => { chosen.current = true; setMoodState(m) }, [])
   const setMode = useCallback((m) => { chosen.current = true; setModeState(m) }, [])
+  // A look to show without saving it as the visitor's own (a shared wishlist wears its owner's).
+  const wear = useCallback((m, d) => { chosen.current = false; setMoodState(m); setModeState(d) }, [])
   // The scheme actually showing. null before mount in system mode: the CSS decides.
   const dark = mode === 'system' ? systemDark : mode === 'dark'
 
-  return <MoodContext.Provider value={{ mood, mode, dark, setMood, setMode }}>{children}</MoodContext.Provider>
+  return <MoodContext.Provider value={{ mood, mode, dark, setMood, setMode, wear }}>{children}</MoodContext.Provider>
 }
 
 export const useMood = () => useContext(MoodContext)

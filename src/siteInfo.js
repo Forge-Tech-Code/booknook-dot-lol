@@ -9,4 +9,8 @@ export const site = {
   email: 'info@forge-tech.dev',
   company: 'Forge-Tech',
   companyUrl: 'https://forge-tech.dev',
+  // The app's sync project, for shared wishlists. The publishable key is public by design (see the
+  // app's gradle.properties); the database decides what a visitor may read.
+  supabaseUrl: 'https://zyaqqteivuzapbwuhvnx.supabase.co',
+  supabaseKey: 'sb_publishable_RP6-ZMAs4CznfgBreTn4bw_v3eyhZSx',
 }

@@ -21,10 +21,16 @@ export default function Privacy() {
           rows; this is enforced by the database (row level security), not just the app.</li>
         <li><strong>What is not collected:</strong> no analytics, no advertising ids, no tracking, no contacts or
           location. The camera is used only to read barcodes and take cover photos, on the phone.</li>
-        <li><strong>Who else sees it:</strong> nobody. Supabase processes the data on BookNook's behalf. Searches,
+        <li><strong>Who else sees it:</strong> nobody, unless you share your wishlist (below). Supabase processes the data on BookNook's behalf. Searches,
           barcode lookups and cover images go to <a href="https://openlibrary.org">Open Library</a>, which sees the
           search, not who you are.</li>
       </ul>
+
+      <h2>If you share your wishlist</h2>
+      <p>Sharing is off until you create a link (Wishlist → Share). <strong>Anyone who has the link</strong> can see your
+        wishlist's titles, authors and covers from Open Library, the name you typed (if any) and your theme. They never
+        see your notes, ratings, other shelves, cover photos or email. <strong>Stop sharing</strong> on the same screen
+        and the link stops working.</p>
 
       <h2>Payment</h2>
       <p>BookNook is bought through Google Play. Google handles the payment; the app never sees your payment details.</p>
@@ -32,8 +38,8 @@ export default function Privacy() {
       <h2>Deleting your data</h2>
       <ul>
         <li><strong>Sign out</strong> (Settings → Account &amp; sync): the phone stops syncing and keeps its copy.</li>
-        <li><strong>Delete account</strong> (same place): deletes the account, every synced book, note, setting and
-          cover photo from the server immediately. The copy on your phone stays until you uninstall the app.
+        <li><strong>Delete account</strong> (same place): deletes the account, every synced book, note, setting,
+          cover photo and wishlist link from the server immediately. The copy on your phone stays until you uninstall the app.
           No longer have the app? See <a href="../delete-account/">Delete your account</a>.</li>
         <li>Phone backups to Google are switched off; the in-app export is the only other copy.</li>
       </ul>

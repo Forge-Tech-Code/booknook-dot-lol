@@ -5,12 +5,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 The website for **BookNook**, a cozy Android reading tracker sold on Google Play for $0.99. It is served at
-**https://booknook.lol/** and has four pages:
+**https://booknook.lol/** and has five pages:
 
 - `/`: the landing page.
 - `/privacy/`: the privacy policy.
 - `/terms/`: the terms of use (app, sync, fair use, liability).
 - `/delete-account/`: the account-deletion page.
+- `/wishlist/#<token>`: someone's shared wishlist (below). Not in the sitemap, and `noindex`.
 
 The Play Console links to the last two, which is the reason this site exists (see doopnet/booknook#1 on the forge).
 
@@ -57,7 +58,8 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
   `/booknook-dot-lol/`, the real routes don't match, and React Router replaces the page with a 404 on
   hydration. The catch-all picks the page from the path's last segment instead. A new page needs an entry
   in `PAGES` there too.
-- No backend, analytics or cookies. `localStorage` holds only the visitor's chosen theme.
+- No analytics or cookies. `localStorage` holds only the visitor's chosen theme. The one server call is the
+  shared wishlist's.
 
 ### The relative base and pages one directory down
 
@@ -103,6 +105,17 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 - Only one `<Scene>` may be on a page, because its gradient ids are global.
 - All motion is CSS `anim-*` classes inside `@media (prefers-reduced-motion: no-preference)`. Anything new must
   be inside that block too, like the app's `LocalMotionEnabled`.
+
+## Shared wishlist (`src/pages/Wishlist.jsx`, `src/wishlist.js`)
+
+- Calls `shared_wishlist(share_token)` on the app's Supabase project; the function and its table are defined in
+  the app repo (`supabase/migrations/`). The token is the URL fragment, so no server logs it.
+- The painting is the page: full width, feathered into a blurred copy of itself, with the books in a wooden
+  bookcase (`.nook-*` and `.wish-*` in `src/index.css`).
+- It wears the sharer's mood and day/night with `wear()`, which must never save to the visitor's `localStorage`.
+- Covers load only from Open Library; rows are written by users, so no other image address is trusted.
+- The header art is `public/rooms/<mood>-<light|dark>.webp`, painted by Z-Image-Turbo run locally and converted
+  by `scripts/rooms.py`.
 
 ## Screenshots
 

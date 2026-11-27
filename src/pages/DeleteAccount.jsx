@@ -22,7 +22,7 @@ export default function DeleteAccount() {
         account. We delete it and reply when it's done.</p>
 
       <h2>What gets deleted</h2>
-      <p>Your account and everything synced with it: books, shelves, ratings, notes, cover photos and settings. It is
+      <p>Your account and everything synced with it: books, shelves, ratings, notes, cover photos, settings and any wishlist link. It is
         removed from the server straight away, and nothing is kept. A copy on your phone stays until you uninstall
         the app.</p>
     </Prose>

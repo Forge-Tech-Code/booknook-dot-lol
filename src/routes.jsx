@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx'
 import Privacy from './pages/Privacy.jsx'
 import DeleteAccount from './pages/DeleteAccount.jsx'
 import Terms from './pages/Terms.jsx'
+import Wishlist from './pages/Wishlist.jsx'
 
 /**
  * The four prerendered pages. Nothing navigates through the router at
@@ -15,7 +16,7 @@ import Terms from './pages/Terms.jsx'
  * It picks the page by the path's last segment, so it renders the same thing
  * as the prerendered file. vite-react-ssg does not prerender '*'.
  */
-const PAGES = { privacy: Privacy, terms: Terms, 'delete-account': DeleteAccount }
+const PAGES = { privacy: Privacy, terms: Terms, 'delete-account': DeleteAccount, wishlist: Wishlist }
 
 function ByPath() {
   const last = useLocation().pathname.split('/').filter(Boolean).pop()
@@ -28,5 +29,6 @@ export const routes = [
   { path: 'privacy', element: <Privacy /> },
   { path: 'terms', element: <Terms /> },
   { path: 'delete-account', element: <DeleteAccount /> },
+  { path: 'wishlist', element: <Wishlist /> },
   { path: '*', element: <ByPath /> },
 ]

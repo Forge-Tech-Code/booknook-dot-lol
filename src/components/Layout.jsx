@@ -12,7 +12,7 @@ export default function Layout({ depth = 0, header = true, children }) {
   return (
     <MoodProvider>
       <style dangerouslySetInnerHTML={{ __html: MOOD_CSS }} />
-      <div className="min-h-screen bg-background text-ink">
+      <div className="min-h-screen text-ink">
         {header && <header className="mx-auto flex max-w-6xl items-center px-4 pt-5 sm:px-6">
           <a href={home} className="flex items-center gap-2.5 font-display text-xl font-semibold text-ink no-underline">
             <Icon className="h-9 w-9 drop-shadow-sm" />

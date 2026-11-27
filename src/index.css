@@ -101,6 +101,58 @@
   .prose-card ol { @apply list-decimal pl-5; }
 }
 
+/* ---- The shared wishlist: the painting runs into the page --------------- */
+@layer components {
+  /* The same painting, blurred and tinted, behind everything. */
+  .nook-backdrop { @apply pointer-events-none fixed -inset-16 -z-10 bg-cover bg-center; filter: blur(34px) saturate(1.15); }
+  body:has(.nook-backdrop)::after { content: ''; @apply pointer-events-none fixed inset-0 -z-10; background: color-mix(in srgb, var(--background) 28%, transparent); }
+  .nook-home {
+    @apply absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-display text-lg font-semibold text-ink no-underline shadow-soft;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+  }
+  /* The art's own shape (so the dog is never cropped off), feathered into the backdrop. No wider than
+     the picture can stay sharp. */
+  .nook-hero { @apply mx-auto w-full; max-width: 94rem; aspect-ratio: 7 / 4; }
+  .nook-hero img {
+    @apply h-full w-full object-cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 89%, transparent);
+    mask-image: linear-gradient(to bottom, #000 89%, transparent);
+  }
+  @media (min-width: 94rem) {
+    .nook-hero img {
+      -webkit-mask-image: linear-gradient(to bottom, #000 89%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, #000 89%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      mask-composite: intersect;
+    }
+  }
+  .wish-sign {
+    @apply relative mx-auto -mt-2 w-fit max-w-[92%] break-words rounded-lg bg-surface px-7 py-3 text-center font-display text-3xl font-semibold text-ink sm:-mt-14 sm:text-4xl;
+    border: 3px solid #2A1A24; box-shadow: 5px 6px 0 rgb(42 26 36 / 0.35); transform: rotate(-1.2deg);
+  }
+  .wish-tag { @apply mx-auto w-fit max-w-[92%] rounded-full px-4 py-1 text-center text-ink; background: color-mix(in srgb, var(--surface) 85%, transparent); }
+  /* A wooden bookcase. Planks run its full width however few books a row holds. */
+  .wish-case {
+    @apply mx-3 mt-8 grid justify-center overflow-hidden rounded-lg pb-8 pt-8 text-center shadow-lift sm:mx-auto sm:max-w-5xl;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); row-gap: 2rem;
+    background: repeating-linear-gradient(90deg, transparent 0 7rem, rgb(0 0 0 / 0.18) 7rem calc(7rem + 3px)),
+      linear-gradient(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.12)), var(--wood-edge);
+    border: 6px solid var(--wood); outline: 3px solid #2A1A24;
+  }
+  /* One to three books stand in the middle of the case, not off to its left. */
+  .wish-case:has(> li:nth-child(-n + 3):last-child) { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 12rem)); }
+  .wish-cover {
+    @apply relative mx-auto block w-3/4 max-w-[150px] overflow-hidden bg-primary-container transition;
+    aspect-ratio: 2 / 3; border: 3px solid #2A1A24; border-radius: 4px 10px 8px 4px; box-shadow: 6px 0 0 -1px rgb(0 0 0 / 0.35);
+  }
+  .wish-cover img { @apply absolute inset-0 h-full w-full object-cover; }
+  .wish-drawn { @apply flex h-full items-center justify-center break-words p-3 font-display text-lg leading-tight text-on-primary-container; }
+  li:hover > .wish-cover { transform: translateY(-6px) rotate(-2deg); }
+  .wish-plank { @apply block h-5; margin-inline: -100vw; background: var(--wood); border-block: 3px solid #2A1A24; box-shadow: 0 8px 0 rgb(0 0 0 / 0.22); }
+  .wish-label { @apply mx-2 mt-4 block rounded-sm bg-surface px-2 py-2 shadow-soft; }
+  body:has(.nook-backdrop) footer { @apply mx-3 mb-6 mt-10 rounded-lg py-5 text-ink sm:mx-auto sm:max-w-3xl; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+}
+
 /* ---- Motion: slow and small, and none at all under reduced motion -------- */
 @media (prefers-reduced-motion: no-preference) {
   .anim-breathe-cat { animation: breathe-cat 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
