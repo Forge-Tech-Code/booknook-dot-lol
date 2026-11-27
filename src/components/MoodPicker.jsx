@@ -1,5 +1,6 @@
 import { MOODS } from '../moods'
 import { useMood } from '../mood'
+import { asset } from '../images'
 
 /** Five little round windows, one per mood, plus the app's System/Light/Dark choice. */
 export default function MoodPicker() {
@@ -14,9 +15,8 @@ export default function MoodPicker() {
             <button key={m.id} type="button" role="radio" aria-checked={on} onClick={() => setMood(m.id)}
               className={`mood-chip group ${on ? 'is-on' : ''}`}>
               <span className="mood-window" aria-hidden="true">
-                <span className="mood-sky" style={{ background: `linear-gradient(${m.light.skyTop}, ${m.light.skyMid} 55%, ${m.light.skyBottom})` }} />
-                <span className="mood-sky" style={{ background: `linear-gradient(${m.dark.skyTop}, ${m.dark.skyMid} 55%, ${m.dark.skyBottom})`, clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }} />
-                <span className="mood-sill" style={{ background: m.light.wood }} />
+                <img src={asset(`rooms/${m.id}-light.webp`)} alt="" loading="lazy" className="mood-art" />
+                <img src={asset(`rooms/${m.id}-dark.webp`)} alt="" loading="lazy" className="mood-art" style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }} />
               </span>
               <span className="text-sm font-bold">{m.label}</span>
             </button>

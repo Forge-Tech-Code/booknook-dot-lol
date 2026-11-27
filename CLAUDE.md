@@ -77,7 +77,6 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
   Coast), each with a light (day) and a dark (night) palette.
 - They are copied from the app's `ui/theme/Mood.kt` (`paletteFor`). **That file is the source of truth**: if the
   app's colours change, copy them here.
-- The per-mood scene props (cat fur, blanket, plant, book colours) come from `CozyProps.kt`.
 - `moodCss()` turns the moods into CSS custom properties keyed on `<html data-mood data-mode>`. `Layout` puts that
   CSS in a `<style>` tag. Tailwind colour names (`bg-surface`, `text-ink`, `bg-primary`, `text-on-header`…) all
   point at those variables, so one class is right in all ten looks.
@@ -94,15 +93,11 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
   variable TTFs from `booknook/app/src/main/res/font/`, subset to latin and latin-ext woff2 in `public/fonts/`.
 - Corner radii are the app's shapes (12/18/26/32px, as `rounded-sm/md/lg/xl`).
 
-## The window scene (`src/components/Scene.jsx`)
+## The paintings (`src/components/Painting.jsx`)
 
-- An SVG version of the app's header scene: the sky, one view per mood, and the sill with the sleeping cat,
-  blanket, plant, book stack, mug, and a candle at night. It is simplified from `AmbientScene.kt` and `CozyProps.kt`.
-- Parts that exist only by day or only by night carry `className="day"` or `"night"`. `moodCss()` shows and
-  hides them (and colours the hills) with the same `data-mode` rules as the palette, so night is right without JS.
-- **No randomness.** Every position is fixed, because the page is prerendered and a random layout would not
-  match on hydration.
-- Only one `<Scene>` may be on a page, because its gradient ids are global.
+- The hero, the mood picker and the shared wishlist use `public/rooms/<mood>-<light|dark>.webp`, the same files
+  as the app's `res/drawable-nodpi/`. Made with Z-Image-Turbo run locally, converted by `scripts/rooms.py`.
+- The motes over the hero sit at fixed spots, because the page is prerendered.
 - All motion is CSS `anim-*` classes inside `@media (prefers-reduced-motion: no-preference)`. Anything new must
   be inside that block too, like the app's `LocalMotionEnabled`.
 

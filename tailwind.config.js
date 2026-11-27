@@ -17,7 +17,6 @@ export default {
         surface: v('surface'),
         ink: { DEFAULT: v('ink'), soft: v('ink-soft') },
         outline: v('outline'),
-        'on-header': v('on-header'),
       },
       fontFamily: {
         display: ['Fredoka', 'ui-rounded', 'system-ui', 'sans-serif'],

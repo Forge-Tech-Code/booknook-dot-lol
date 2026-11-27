@@ -1,10 +1,9 @@
 import Layout from '../components/Layout'
-import Scene from '../components/Scene'
+import Painting from '../components/Painting'
 import Phone from '../components/Phone'
 import MoodPicker from '../components/MoodPicker'
 import PlayButton from '../components/PlayButton'
 import Seo from '../components/Seo'
-import { useMood } from '../mood'
 import { site } from '../siteInfo'
 
 // The "peek inside" strip: screen name (file slug) and its caption.
@@ -28,11 +27,10 @@ const jsonLd = {
 }
 
 function Window() {
-  const { mood } = useMood()
   return (
     <div className="window">
-      <Scene moodId={mood} className="absolute inset-0 h-full w-full" />
-      <h1 className="absolute left-5 top-4 font-display text-5xl font-semibold text-on-header drop-shadow-sm sm:left-8 sm:top-6 sm:text-7xl">
+      <Painting />
+      <h1 className="absolute left-5 top-4 font-display text-5xl font-semibold text-[#FFF4E6] sm:left-8 sm:top-6 sm:text-7xl">
         BookNook
       </h1>
     </div>
