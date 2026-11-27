@@ -132,7 +132,7 @@ them**. To redo them:
 3. Run `scripts/make-backup.py`. It writes one backup zip per mood × mode, in the app's `BackupFormat.kt` v1
    format. The zips have no notes and no photo covers.
 4. In the app repo, build the debug APK and boot AVD `booknook` with `-gpu swangle_indirect`. Turn the three
-   animation scales to 0 and turn on SystemUI demo mode (clock 09:30, full battery).
+   animation scales to 0 and turn on SystemUI demo mode (clock 09:30, full battery). Set wifi `fully true` and `mobile hide`, or stray status icons show.
 5. Run `python3 scripts/capture-screens.py` (all looks), or name looks: `forest:dark`. For each look it:
    - pushes only that look's zip to Downloads;
    - imports it with **Replace all**;
