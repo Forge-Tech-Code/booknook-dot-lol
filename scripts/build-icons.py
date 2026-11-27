@@ -1,12 +1,21 @@
-"""PNG icons from public/favicon.svg. Run by hand; commit the output.
+"""Site icons from scripts/icon-source.png (the app's launcher art on its green). Run by hand; commit
+the output.
 
-    uv run --with cairosvg --with Pillow python3 scripts/build-icons.py
+    uv run -q --with Pillow python3 scripts/build-icons.py
 """
 from pathlib import Path
-import cairosvg
+from PIL import Image, ImageDraw
 
-PUBLIC = Path(__file__).resolve().parent.parent / "public"
-svg = (PUBLIC / "favicon.svg").read_bytes()
-for name, size in [("favicon-32.png", 32), ("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
-    cairosvg.svg2png(bytestring=svg, write_to=str(PUBLIC / name), output_width=size, output_height=size)
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+src = Image.open(ROOT / "scripts" / "icon-source.png").convert("RGBA")
+# Rounded corners for browser tabs and the header; the home-screen icons stay square.
+mask = Image.new("L", src.size, 0)
+ImageDraw.Draw(mask).rounded_rectangle((0, 0, *src.size), src.width // 4, fill=255)
+rounded = src.copy()
+rounded.putalpha(mask)
+for name, size, image in [("favicon-32.png", 32, rounded), ("icon.png", 128, rounded),
+                          ("apple-touch-icon.png", 180, src), ("icon-192.png", 192, src), ("icon-512.png", 512, src)]:
+    out = image.resize((size, size), Image.LANCZOS)
+    (out if image is rounded else out.convert("RGB")).save(PUBLIC / name, optimize=True)
     print(name, size)

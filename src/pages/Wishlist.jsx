@@ -104,7 +104,7 @@ export default function Wishlist() {
       {/* Personal lists stay out of search engines. */}
       <Head><meta name="robots" content="noindex" /></Head>
       <a href={prefix(1)} className="nook-home">
-        <Icon className="h-8 w-8" />
+        <Icon depth={1} className="h-8 w-8" />
         BookNook
       </a>
       <main>

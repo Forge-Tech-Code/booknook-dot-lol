@@ -15,7 +15,7 @@ export default function Layout({ depth = 0, header = true, children }) {
       <div className="min-h-screen text-ink">
         {header && <header className="mx-auto flex max-w-6xl items-center px-4 pt-5 sm:px-6">
           <a href={home} className="flex items-center gap-2.5 font-display text-xl font-semibold text-ink no-underline">
-            <Icon className="h-9 w-9 drop-shadow-sm" />
+            <Icon depth={depth} className="h-9 w-9 drop-shadow-sm" />
             BookNook
           </a>
         </header>}

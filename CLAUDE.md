@@ -38,7 +38,7 @@ a render error fails the build. Run it before committing.
 The helpers in `scripts/` are run by hand, and their output is committed:
 
 ```bash
-uv run -q --with cairosvg --with Pillow python3 scripts/build-icons.py   # PNG icons from public/favicon.svg
+uv run -q --with Pillow python3 scripts/build-icons.py   # PNG icons from scripts/icon-source.png
 uv run -q --with Pillow python3 scripts/screens.py                       # raw captures -> public/screens/*.webp
 uv run -q python3 scripts/make-backup.py rows.json                       # library rows -> backup zips (see Screenshots)
 uv run -q --with Pillow python3 scripts/og.py                            # public/og.png from the default hero (needs preview on :4317)
