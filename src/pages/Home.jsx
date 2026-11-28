@@ -42,7 +42,7 @@ export default function Home() {
     <Layout header={false}>
       <Seo
         title="BookNook: a cozy reading tracker for Android"
-        description="Keep the books you've read, are reading and want to read on three little shelves, in a cozy window nook. One-time $2.99 on Google Play."
+        description="Keep the books you've read, are reading and want to read on three little shelves, in cozy painted nooks. One-time $2.99 on Google Play."
         jsonLd={jsonLd}
       />
       <main>
@@ -60,7 +60,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto w-64 sm:w-72 lg:w-full">
-            <Phone screen="home" eager alt="BookNook's home screen: a window scene above shelves of book covers and spines" />
+            <Phone screen="home" eager alt="BookNook's home screen: a painted reading scene above shelves of book covers and spines" />
           </div>
           <div className="rounded-xl bg-surface px-4 py-7 shadow-soft sm:px-8 lg:col-span-2">
             <h2 className="text-center font-display text-2xl text-ink">Pick your nook</h2>

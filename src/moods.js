@@ -11,7 +11,7 @@ export const MOODS = [
   {
     id: 'dusk',
     label: 'Lo-fi Dusk',
-    tagline: 'Golden hour by day, lamp-lit city by night',
+    tagline: 'A window seat on the train, headphones in bed',
     light: {
       primary: '#924756', onPrimary: '#FFFFFF', primaryContainer: '#FFD9DF', onPrimaryContainer: '#3F0A1A',
       secondary: '#7A5C9E', tertiary: '#E09A3E',
@@ -28,7 +28,7 @@ export const MOODS = [
   {
     id: 'rainy_cafe',
     label: 'Rainy Café',
-    tagline: 'Coffee, a grey cat and rain on the glass',
+    tagline: 'Rain on the glass, soup on the stove, bubbles at night',
     light: {
       primary: '#376367', onPrimary: '#FFFFFF', primaryContainer: '#C6E1DF', onPrimaryContainer: '#0F2E31',
       secondary: '#8A5A3B', tertiary: '#C9875A',
@@ -45,7 +45,7 @@ export const MOODS = [
   {
     id: 'forest',
     label: 'Forest Cabin',
-    tagline: 'Pine, plaid blankets and fireflies',
+    tagline: 'Orchard hammocks and glowing mushrooms',
     light: {
       primary: '#456446', onPrimary: '#FFFFFF', primaryContainer: '#D2E5C7', onPrimaryContainer: '#142812',
       secondary: '#8B6B43', tertiary: '#D9A441',
@@ -62,7 +62,7 @@ export const MOODS = [
   {
     id: 'midnight',
     label: 'Midnight Library',
-    tagline: 'Lavender dawn or a starry night',
+    tagline: 'Records on the rug, an armchair by the fire',
     light: {
       primary: '#4C58A1', onPrimary: '#FFFFFF', primaryContainer: '#DEE1FF', onPrimaryContainer: '#0E1A5C',
       secondary: '#9A7A2E', tertiary: '#8B6CC0',
