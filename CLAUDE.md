@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The website for **BookNook**, a cozy Android reading tracker sold on Google Play for $0.99. It is served at
+The website for **BookNook**, a cozy Android reading tracker sold on Google Play for $2.99. It is served at
 **https://booknook.lol/** and has five pages:
 
 - `/`: the landing page.
@@ -170,7 +170,7 @@ account screen must never appear in a shot.
 ## What is real and what is placeholder
 
 **Real:**
-- the name, the price ($0.99, one-time), and Android 8.0+;
+- the name, the price ($2.99, one-time), and Android 8.0+;
 - the hero line ("A cozy little reading nook. Shelves for your books, and a cup of tea.") in `src/pages/Home.jsx`,
   in the owner's wording;
 - the email `info@forge-tech.dev`;

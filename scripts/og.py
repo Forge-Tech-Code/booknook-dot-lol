@@ -40,6 +40,6 @@ for f, w in ((f1, 500), (f2, 700)):
     except Exception:
         pass
 d.text((42, 506), "A cozy little reading nook.", font=f1, fill="#E1E6D9")
-d.text((42, 566), "booknook.lol  ·  $0.99 on Google Play", font=f2, fill="#A6CFA0")
+d.text((42, 566), "booknook.lol  ·  $2.99 on Google Play", font=f2, fill="#A6CFA0")
 im.save(ROOT / "public/og.png", optimize=True)
 print("public/og.png")

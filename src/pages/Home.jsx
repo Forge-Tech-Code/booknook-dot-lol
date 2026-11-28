@@ -42,7 +42,7 @@ export default function Home() {
     <Layout header={false}>
       <Seo
         title="BookNook: a cozy reading tracker for Android"
-        description="Keep the books you've read, are reading and want to read on three little shelves, in a cozy window nook. One-time $0.99 on Google Play."
+        description="Keep the books you've read, are reading and want to read on three little shelves, in a cozy window nook. One-time $2.99 on Google Play."
         jsonLd={jsonLd}
       />
       <main>
