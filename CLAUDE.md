@@ -96,7 +96,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 ## The paintings (`src/components/Painting.jsx`)
 
 - The hero, the mood picker and the shared wishlist use `public/rooms/<mood>-<light|dark>.webp`, the same files
-  as the app's `res/drawable-nodpi/`. Made with Z-Image-Turbo run locally, converted by `scripts/rooms.py`.
+  as the app's `res/drawable-nodpi/` (its female set: reader, dog and cat; the app also has male and none variants the site does not show). Made with Z-Image-Turbo run locally, converted by `scripts/rooms.py`.
 - The motes over the hero sit at fixed spots, because the page is prerendered.
 - All motion is CSS `anim-*` classes inside `@media (prefers-reduced-motion: no-preference)`. Anything new must
   be inside that block too, like the app's `LocalMotionEnabled`.

@@ -1,6 +1,7 @@
 """public/rooms/<mood>-<light|dark>.webp: the paintings (site and app), converted from the picked
-renders (Z-Image-Turbo, run locally; prompts in ~/Pictures/booknook-art/poses.sh). The app's
-res/drawable-nodpi/room_<mood>_<light|dark>.webp are copies: copy them over after a run.
+renders (Z-Image-Turbo, run locally; prompts in ~/Pictures/booknook-art/poses-variants.sh: reader, dog and cat). The app's
+res/drawable-nodpi/room_<mood>_<light|dark>.webp are copies: copy them over after a run. The app also has `_male` and `_none` variants (the
+Show character setting); the site shows only the female set.
 
     uv run -q --with Pillow python3 scripts/rooms.py
 """
@@ -11,11 +12,11 @@ SRC = Path.home() / "Pictures/booknook-art/poses"
 OUT = Path(__file__).resolve().parent.parent / "public/rooms"
 # mood: (light, dark)
 SCENES = {
-    "dusk": ("train-101", "upside-down-101"),
-    "rainy_cafe": ("rainy-kitchen-101", "bathtub-101"),
-    "forest": ("hammock-101", "mushroom-path-101"),
-    "midnight": ("floor-tummy-101", "armchair-101"),
-    "seaside": ("coast/coast-dock-101", "coast/coast-campfire-202"),
+    "dusk": ("female/train-107", "female/upside-down-101"),
+    "rainy_cafe": ("female/rainy-kitchen-102", "female/bathtub-103"),
+    "forest": ("female/hammock-101", "female/mushroom-path-101"),
+    "midnight": ("female/floor-tummy-101", "female/armchair-102"),
+    "seaside": ("female/coast-dock-102", "female/coast-campfire-103"),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)
