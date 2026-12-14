@@ -6,7 +6,7 @@ import Terms from './pages/Terms.jsx'
 import Wishlist from './pages/Wishlist.jsx'
 
 /**
- * The four prerendered pages. Nothing navigates through the router at
+ * The five prerendered pages. Nothing navigates through the router at
  * runtime: links between pages are plain <a> with relative hrefs, so each
  * load gets its own prerendered HTML.
  *

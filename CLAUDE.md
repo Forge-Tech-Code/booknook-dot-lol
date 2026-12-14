@@ -28,12 +28,22 @@ FAQ-style padding to the landing page. The screenshots and the theme picker do t
 source ~/.nvm/nvm.sh        # node 24; /usr/bin/node is an old 18
 npm install
 npm run dev                 # http://localhost:5173
-npm run build               # prerenders all four pages to dist/
+npm run build               # prerenders all five pages to dist/
+npm test                    # checks dist/, so build first
 npm run preview
 ```
 
-There are no tests, no linter and no typechecker. `npm run build` is the only gate: it prerenders every page, so
-a render error fails the build. Run it before committing.
+`npm run build && npm test` is the gate, and `.github/workflows/ci.yml` runs it on every push. The tests
+read the **built** site, so build first. Locally, `CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the
+Playwright browser download.
+
+- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in the four app sites. They come from
+  `../word-and-rijec-dot-com`, with a few per-page settings added to `general.test.mjs`.
+- `tests/page.test.mjs` holds this site's own rules. `tests/site.config.mjs` holds its pages and domain: a new
+  page needs a line there.
+- When a test fails, fix the page, not the test, unless the rule itself changed.
+
+There is no linter and no typechecker.
 
 The helpers in `scripts/` are run by hand, and their output is committed:
 
@@ -57,7 +67,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 - The `'*'` route in `src/routes.jsx` is load-bearing. On the github.io fallback every path starts with
   `/booknook-dot-lol/`, the real routes don't match, and React Router replaces the page with a 404 on
   hydration. The catch-all picks the page from the path's last segment instead. A new page needs an entry
-  in `PAGES` there too.
+  in `PAGES` there too, and one in `tests/site.config.mjs`.
 - No analytics or cookies. `localStorage` holds only the visitor's chosen theme. The one server call is the
   shared wishlist's.
 
@@ -198,6 +208,7 @@ JSON-LD (`MobileApplication`) claims only what's true. No ratings or reviews.
   - `public/CNAME`
   - `public/sitemap.xml`
   - `public/robots.txt`
+  - `tests/site.config.mjs`
   - `public/404.html`: absolute URLs, because GitHub Pages serves it at any depth.
 
 ### DNS, one time
