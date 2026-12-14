@@ -52,7 +52,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 ## Stack
 
-- **Vite 5**, **React 18**, **Tailwind 3**, and **vite-react-ssg** in routes mode (`src/routes.jsx`, `dirStyle: 'nested'`).
+- **Vite 8**, **React 19**, **Tailwind 3**, and **vite-react-ssg** in routes mode (`src/routes.jsx`, `dirStyle: 'nested'`).
 - The router is only a list of pages to build. Links between pages are plain `<a>` with relative hrefs.
 - The `'*'` route in `src/routes.jsx` is load-bearing. On the github.io fallback every path starts with
   `/booknook-dot-lol/`, the real routes don't match, and React Router replaces the page with a 404 on
