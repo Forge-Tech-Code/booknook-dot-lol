@@ -108,7 +108,7 @@ describe('page: BookNook in the browser', () => {
     assert.deepEqual(await look(page), ['dusk', 'light', null], 'a ?mood= link must not be saved')
     await page.goto(`${server.origin}/`, { waitUntil: 'networkidle' })
     await page.getByRole('radio', { name: 'Croatian Coast' }).click()
-    await page.getByRole('radio', { name: 'Day' }).click()
+    await page.getByRole('radio', { name: 'Day', exact: true }).click()
     const saved = JSON.stringify({ mood: 'seaside', mode: 'light' })
     assert.deepEqual(await look(page), ['seaside', 'light', saved])
     await page.goto(`${server.origin}/privacy/`, { waitUntil: 'networkidle' })

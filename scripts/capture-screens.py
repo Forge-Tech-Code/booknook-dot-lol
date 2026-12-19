@@ -5,7 +5,7 @@ on, the app SIGNED OUT (an import with "Replace all" while signed in replaces
 the synced account too), and the zips from make-backup.py in scripts/.work/.
 Writes scripts/.work/raw/<mood>-<mode>-<screen>.png; then run screens.py.
 
-    python3 scripts/capture-screens.py              # all ten looks
+    python3 scripts/capture-screens.py              # all twelve looks
     python3 scripts/capture-screens.py forest:dark  # just one
 """
 import re, subprocess, sys, time, xml.etree.ElementTree as ET
@@ -59,6 +59,6 @@ def look(mood, mode):
     back(); back()
     tap("^Settings$"); time.sleep(2); shot(f"{pre}-themes")
 
-looks = [a.split(":") for a in sys.argv[1:]] or [(m, d) for m in ["dusk", "rainy_cafe", "forest", "midnight", "seaside"] for d in ["light", "dark"]]
+looks = [a.split(":") for a in sys.argv[1:]] or [(m, d) for m in ["dusk", "rainy_cafe", "forest", "midnight", "seaside", "holiday"] for d in ["light", "dark"]]
 for m, d in looks:
     print(m, d, flush=True); look(m, d)

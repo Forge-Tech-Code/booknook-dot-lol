@@ -147,8 +147,8 @@
 @layer components {
   /* Headings and captions sit straight on this backdrop, so it is mostly page colour. */
   body:has(.nook-backdrop.is-quiet)::after { background: color-mix(in srgb, var(--background) 80%, transparent); }
-  .home-hero { @apply relative overflow-hidden; max-height: 58vh; min-height: 17rem; }
-  .home-hero img { object-position: 50% 70%; }
+  .home-hero { @apply relative overflow-hidden; max-height: 66vh; min-height: 17rem; }
+  .home-hero img { object-position: 50% 65%; }
   .home-title, .home-blog { @apply absolute top-4 font-display text-[#FFF4E6] sm:top-6; text-shadow: 0 2px 14px rgb(0 0 0 / 0.65); }
   .home-title { @apply left-5 text-5xl font-semibold sm:left-8 sm:text-7xl; }
   .home-blog { @apply right-5 text-xl sm:right-8 sm:text-2xl; }
