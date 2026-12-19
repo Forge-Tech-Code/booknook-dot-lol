@@ -5,9 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 The website for **BookNook**, a cozy Android reading tracker sold on Google Play for $2.99. It is served at
-**https://booknook.lol/** and has five pages:
+**https://booknook.lol/** and has these pages:
 
 - `/`: the landing page.
+- `/blog/` and `/blog/<slug>/`: the blog (below).
 - `/privacy/`: the privacy policy.
 - `/terms/`: the terms of use (app, sync, fair use, liability).
 - `/delete-account/`: the account-deletion page.
@@ -28,7 +29,7 @@ FAQ-style padding to the landing page. The screenshots and the theme picker do t
 source ~/.nvm/nvm.sh        # node 24; /usr/bin/node is an old 18
 npm install
 npm run dev                 # http://localhost:5173
-npm run build               # prerenders all five pages to dist/
+npm run build               # prerenders every page to dist/
 npm test                    # checks dist/, so build first
 npm run preview
 ```
@@ -75,10 +76,10 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 - `base: './'` in `vite.config.js` is load-bearing. One build serves both `booknook.lol` and the github.io
   project-pages fallback (`forge-tech-code.github.io/booknook-dot-lol/`), where an absolute `/asset` path 404s.
-- `/privacy/`, `/terms/` and `/delete-account/` sit one directory down, so their `./` paths break. Two fixes cover this:
+- `/privacy/`, `/terms/` and `/delete-account/` sit one directory down (blog posts two), so their `./` paths break. Two fixes cover this:
   - The `onPageRendered` hook in `vite.config.js` rewrites Vite's own `./` refs to `../`.
   - Our own references to `public/` go through `asset(path, depth)` and `prefix(depth)` in `src/images.js`.
-- `Layout` takes `depth`. `Prose` (the legal page shell) passes `depth={1}`.
+- `Layout` takes `depth`. `Prose` (legal pages and posts) passes its own on, 1 by default.
 - **Never write a root-relative `/…` path.**
 
 ## Theme: the app's moods
@@ -121,6 +122,15 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 - Covers load only from Open Library; rows are written by users, so no other image address is trusted.
 - The header art is `public/rooms/<mood>-<light|dark>.webp`, painted by Z-Image-Turbo run locally and converted
   by `scripts/rooms.py`.
+
+## Blog
+
+- `src/posts.js` lists the posts (slug, title, description, date), newest first. Each body is `src/posts/<slug>.jsx`.
+- A new post needs: an entry in `src/posts.js`, its body, a line in `BODIES` in `src/pages/Post.jsx`, and a line in
+  `public/sitemap.xml` (`lastmod` can't be in the future). Routes and tests follow from `src/posts.js`.
+- Titles stay within 65 characters and descriptions within 50–165; the tests check both.
+- Posts are dated by hand and go live when `main` deploys. There is no scheduling.
+- Never invent personal stories, reviews or reader quotes. Check book facts on Open Library.
 
 ## Screenshots
 
