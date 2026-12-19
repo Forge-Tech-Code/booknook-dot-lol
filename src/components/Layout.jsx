@@ -18,10 +18,12 @@ export default function Layout({ depth = 0, header = true, children }) {
             <Icon depth={depth} className="h-9 w-9 drop-shadow-sm" />
             BookNook
           </a>
+          <a href={`${home}blog/`} className="ml-auto font-display text-lg text-ink">Blog</a>
         </header>}
         {children}
         <footer className="mx-auto max-w-6xl px-4 pb-10 pt-16 text-sm text-ink-soft sm:px-6">
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <a href={`${home}blog/`}>Blog</a>
             <a href={`${home}privacy/`}>Privacy</a>
             <a href={`${home}terms/`}>Terms</a>
             <a href={`${home}delete-account/`}>Delete account</a>

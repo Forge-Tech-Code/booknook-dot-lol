@@ -47,16 +47,7 @@
 }
 
 @layer components {
-  /* The painting, as a rounded window, shaded at the top for the title. */
-  .window {
-    @apply relative overflow-hidden rounded-xl shadow-lift;
-    aspect-ratio: 4 / 3;
-  }
-  .window::after { content: ''; @apply pointer-events-none absolute inset-0; background: linear-gradient(rgb(0 0 0 / 0.55), transparent 45%); }
-  .window h1 { z-index: 1; }
   .mote { @apply absolute h-1.5 w-1.5 rounded-full; background: var(--glow); box-shadow: 0 0 10px 3px var(--glow); }
-  @media (min-width: 640px) { .window { aspect-ratio: 16 / 9; } }
-  @media (min-width: 1024px) { .window { aspect-ratio: 8 / 5; } }
 
   .phone {
     @apply overflow-hidden bg-surface shadow-lift;
@@ -150,6 +141,23 @@
   .wish-plank { @apply block h-5; margin-inline: -100vw; background: var(--wood); border-block: 3px solid #2A1A24; box-shadow: 0 8px 0 rgb(0 0 0 / 0.22); }
   .wish-label { @apply mx-2 mt-4 block rounded-sm bg-surface px-2 py-2 shadow-soft; }
   body:has(.nook-backdrop) footer { @apply mx-3 mb-6 mt-10 rounded-lg py-5 text-ink sm:mx-auto sm:max-w-3xl; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+}
+
+/* ---- The home page: the same melting painting, with the app below it ----- */
+@layer components {
+  /* Headings and captions sit straight on this backdrop, so it is mostly page colour. */
+  body:has(.nook-backdrop.is-quiet)::after { background: color-mix(in srgb, var(--background) 80%, transparent); }
+  .home-hero { @apply relative overflow-hidden; max-height: 58vh; min-height: 17rem; }
+  .home-hero img { object-position: 50% 70%; }
+  .home-title, .home-blog { @apply absolute top-4 font-display text-[#FFF4E6] sm:top-6; text-shadow: 0 2px 14px rgb(0 0 0 / 0.65); }
+  .home-title { @apply left-5 text-5xl font-semibold sm:left-8 sm:text-7xl; }
+  .home-blog { @apply right-5 text-xl sm:right-8 sm:text-2xl; }
+  .home-intro {
+    @apply relative mx-auto grid max-w-5xl items-start gap-10 px-4 pt-8 sm:px-6;
+  }
+  @media (min-width: 1024px) { .home-intro { grid-template-columns: 1fr 280px; @apply gap-14 pt-10; } }
+  .post-card { @apply block h-full rounded-lg bg-surface px-6 py-6 no-underline shadow-soft transition; }
+  .post-card:hover { @apply -translate-y-0.5 shadow-lift; }
 }
 
 /* ---- Motion: slow and small, and none at all under reduced motion -------- */

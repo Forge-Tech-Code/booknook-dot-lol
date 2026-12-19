@@ -1,0 +1,41 @@
+import Prose from '../components/Prose'
+import PlayButton from '../components/PlayButton'
+import Seo from '../components/Seo'
+import { site } from '../siteInfo'
+import { postDate } from '../posts'
+import ReadingGoal from '../posts/reading-goal-you-will-keep'
+import ShortBooks from '../posts/short-books-for-the-quiet-week'
+
+const BODIES = {
+  'reading-goal-you-will-keep': ReadingGoal,
+  'short-books-for-the-quiet-week': ShortBooks,
+}
+
+export default function Post({ post }) {
+  const Body = BODIES[post.slug]
+  const path = `blog/${post.slug}/`
+  const publisher = { '@type': 'Organization', name: site.company, url: site.companyUrl }
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    image: `${site.url}og.png`,
+    mainEntityOfPage: `${site.url}${path}`,
+    author: publisher,
+    publisher,
+  }
+  return (
+    <Prose title={post.title} depth={2}>
+      <Seo title={post.title} description={post.description} path={path} jsonLd={jsonLd} />
+      <p className="text-sm text-ink-soft"><time dateTime={post.date}>{postDate(post.date)}</time></p>
+      <Body />
+      <div className="mt-10 -mx-2 rounded-lg bg-background px-2 py-7 text-center sm:mx-0 sm:px-5">
+        <p className="!mt-0 mb-5 font-display text-xl text-ink">BookNook is a cozy little place to keep the books you read.</p>
+        <PlayButton />
+      </div>
+      <p><a href="../">More from the nook</a></p>
+    </Prose>
+  )
+}

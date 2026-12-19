@@ -15,6 +15,10 @@ export default defineConfig({
     // them back up for pages below the root. Only href/src values starting
     // './' are touched. Same fix as ../word-and-rijec-dot-com.
     onPageRendered(route, html) {
+      // The <Head> tags are injected at the top of <head>, pushing <meta charset>
+      // past the first 1024 bytes the HTML spec requires it in. Move it back up.
+      html = html.replace(/\s*<meta charset="UTF-8"\s*\/?>/i, '')
+        .replace(/<head>/i, '<head><meta charset="UTF-8">')
       const depth = route.split('/').filter(Boolean).length
       if (depth === 0) return html
       return html.replace(/(\s(?:href|src)=")\.\//g, `$1${'../'.repeat(depth)}`)

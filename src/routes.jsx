@@ -4,9 +4,12 @@ import Privacy from './pages/Privacy.jsx'
 import DeleteAccount from './pages/DeleteAccount.jsx'
 import Terms from './pages/Terms.jsx'
 import Wishlist from './pages/Wishlist.jsx'
+import Blog from './pages/Blog.jsx'
+import Post from './pages/Post.jsx'
+import { POSTS } from './posts'
 
 /**
- * The four prerendered pages. Nothing navigates through the router at
+ * The prerendered pages. Nothing navigates through the router at
  * runtime: links between pages are plain <a> with relative hrefs, so each
  * load gets its own prerendered HTML.
  *
@@ -16,12 +19,12 @@ import Wishlist from './pages/Wishlist.jsx'
  * It picks the page by the path's last segment, so it renders the same thing
  * as the prerendered file. vite-react-ssg does not prerender '*'.
  */
-const PAGES = { privacy: Privacy, terms: Terms, 'delete-account': DeleteAccount, wishlist: Wishlist }
+const PAGES = { privacy: <Privacy />, terms: <Terms />, 'delete-account': <DeleteAccount />, wishlist: <Wishlist />, blog: <Blog /> }
+for (const post of POSTS) PAGES[post.slug] = <Post post={post} />
 
 function ByPath() {
   const last = useLocation().pathname.split('/').filter(Boolean).pop()
-  const Page = PAGES[last] ?? Home
-  return <Page />
+  return PAGES[last] ?? <Home />
 }
 
 export const routes = [
@@ -30,5 +33,7 @@ export const routes = [
   { path: 'terms', element: <Terms /> },
   { path: 'delete-account', element: <DeleteAccount /> },
   { path: 'wishlist', element: <Wishlist /> },
+  { path: 'blog', element: <Blog /> },
+  ...POSTS.map((post) => ({ path: `blog/${post.slug}`, element: <Post post={post} /> })),
   { path: '*', element: <ByPath /> },
 ]
