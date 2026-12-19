@@ -16,7 +16,7 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-MOODS = ["DUSK", "RAINY_CAFE", "FOREST", "MIDNIGHT", "SEASIDE"]
+MOODS = ["DUSK", "RAINY_CAFE", "FOREST", "MIDNIGHT", "SEASIDE", "HOLIDAY"]
 WORK = Path(__file__).resolve().parent / ".work"
 
 

@@ -2,7 +2,7 @@ import { MOODS } from '../moods'
 import { useMood } from '../mood'
 import { asset } from '../images'
 
-/** Five little round windows, one per mood, plus the app's System/Light/Dark choice. */
+/** Six little round windows, one per mood, plus the app's System/Light/Dark choice. */
 export default function MoodPicker() {
   const { mood, mode, setMood, setMode } = useMood()
   const current = MOODS.find((m) => m.id === mood)

@@ -17,7 +17,7 @@ The website for **BookNook**, a cozy Android reading tracker sold on Google Play
 The Play Console links to the last two, which is the reason this site exists (see doopnet/booknook#1 on the forge).
 
 The app lives in `~/repositories/f0rg3t3ch@git.doopnet.cloud/booknook`, and its `CLAUDE.md` describes it.
-This site borrows the app's look: its five moods, its fonts, its icon and its window scene. It is a sibling of
+This site borrows the app's look: its six moods, its fonts, its icon and its window scene. It is a sibling of
 `../word-and-rijec-dot-com` and shares its stack and deploy setup; when something here is unclear, look there.
 
 **Tone:** cute, cozy, simple, and very little copy. Don't add feature lists, privacy or security selling points, or
@@ -52,7 +52,7 @@ The helpers in `scripts/` are run by hand, and their output is committed:
 uv run -q --with Pillow python3 scripts/build-icons.py   # PNG icons from scripts/icon-source.png
 uv run -q --with Pillow python3 scripts/screens.py                       # raw captures -> public/screens/*.webp
 uv run -q python3 scripts/make-backup.py rows.json                       # library rows -> backup zips (see Screenshots)
-uv run -q --with Pillow python3 scripts/og.py                            # public/og.png from the default hero (needs preview on :4317)
+uv run -q --with Pillow python3 scripts/og.py holiday-light              # public/og.png for the default look
 ```
 
 Add `?mood=dusk&mode=light` to any page URL to open it in one look. It is applied after mount like the saved
@@ -84,15 +84,15 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 ## Theme: the app's moods
 
-- `src/moods.js` holds the app's five moods (Lo-fi Dusk, Rainy Café, Forest Cabin, Midnight Library, Croatian
-  Coast), each with a light (day) and a dark (night) palette.
+- `src/moods.js` holds the app's six moods (Lo-fi Dusk, Rainy Café, Forest Cabin, Midnight Library, Croatian
+  Coast, Holiday Nook), each with a light (day) and a dark (night) palette.
 - They are copied from the app's `ui/theme/Mood.kt` (`paletteFor`). **That file is the source of truth**: if the
   app's colours change, copy them here.
 - `moodCss()` turns the moods into CSS custom properties keyed on `<html data-mood data-mode>`. `Layout` puts that
   CSS in a `<style>` tag. Tailwind colour names (`bg-surface`, `text-ink`, `bg-primary`, `text-on-header`…) all
-  point at those variables, so one class is right in all ten looks.
+  point at those variables, so one class is right in all twelve looks.
 - **Don't add hex colours to components.** Use the variables, or add a token to every mood.
-- The default look is **Forest Cabin at night** (`DEFAULT_MOOD` and `DEFAULT_MODE` in `src/moods.js`). With no
+- The default look is **Holiday Nook by day** until 7 January 2027, then Forest Cabin at night again (`DEFAULT_MOOD` and `DEFAULT_MODE` in `src/moods.js`). With no
   attributes (the prerendered HTML, or no JS), the page is that look, whatever the system's light/dark.
   `data-mode="light|dark"` forces one look, as the picker's Day/Night does. `data-mode="system"` follows
   `prefers-color-scheme`, like the app's "System" theme mode.
@@ -136,7 +136,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 `<Phone screen="home">` shows `public/screens/<mood>-<light|dark>-<screen>-<360|720>.webp`.
 
-- Moods are `dusk`, `rainy_cafe`, `forest`, `midnight` and `seaside`.
+- Moods are `dusk`, `rainy_cafe`, `forest`, `midnight`, `seaside` and `holiday`.
 - `home` exists for every mood and both modes, because it follows the picker.
 - The "peek inside" screens (`shelf`, `stats`, `book`, `themes`) exist in every mood too.
 - A `<picture>` source serves the dark shot from `prefers-color-scheme` before JS runs.

@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 // Colours are CSS variables set per mood and light/dark by src/moods.js,
-// so one class (`bg-surface`) is right in all ten looks.
+// so one class (`bg-surface`) is right in all twelve looks.
 const v = (name) => `var(--${name})`
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],

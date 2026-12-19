@@ -1,5 +1,5 @@
 /**
- * The app's five moods, each with a day (light) and night (dark) palette.
+ * The app's six moods, each with a day (light) and night (dark) palette.
  *
  * Source of truth: booknook/app/src/main/java/dev/forgetech/booknook/ui/theme/Mood.kt
  * (`paletteFor`) for the colours; light pages and accents are the app's toned values. If the app's
@@ -93,11 +93,29 @@ export const MOODS = [
       wood: '#8E8270', woodEdge: '#5E5547', glow: '#FFC56E',
     },
   },
+  {
+    id: 'holiday',
+    label: 'Holiday Nook',
+    tagline: 'Christmas morning, fireworks at midnight',
+    light: {
+      primary: '#9A2F3C', onPrimary: '#FFFFFF', primaryContainer: '#FFDAD9', onPrimaryContainer: '#410A14',
+      secondary: '#3F6B4E', tertiary: '#D39A35',
+      background: '#EBDFD1', surface: '#EFE4D7', ink: '#33251F', inkSoft: '#5E4D44', outline: '#9A887C',
+      wood: '#99623F', woodEdge: '#683F28', glow: '#FFD98A',
+    },
+    dark: {
+      primary: '#F2C46D', onPrimary: '#3B2800', primaryContainer: '#5A3A4A', onPrimaryContainer: '#FFE3C2',
+      secondary: '#F0A0A0', tertiary: '#9FD0B0',
+      background: '#131A30', surface: '#1B2440', ink: '#EFE8E2', inkSoft: '#C3BFCB', outline: '#757A94',
+      wood: '#7A4A3C', woodEdge: '#4A2B26', glow: '#FFC96B',
+    },
+  },
 ]
 
-export const DEFAULT_MOOD = 'forest'
-/** 'system' | 'light' | 'dark'. A first visit lands on Forest Cabin at night. */
-export const DEFAULT_MODE = 'dark'
+// The season's look, until 7 January 2027; then back to 'forest' and 'dark'.
+export const DEFAULT_MOOD = 'holiday'
+/** 'system' | 'light' | 'dark'. */
+export const DEFAULT_MODE = 'light'
 export const moodById = (id) => MOODS.find((m) => m.id === id) ?? MOODS.find((m) => m.id === DEFAULT_MOOD)
 
 const kebab = (k) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)

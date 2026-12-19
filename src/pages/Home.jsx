@@ -15,7 +15,7 @@ const PEEK = [
   ['shelf', 'Spines'],
   ['stats', 'Your year in stacks'],
   ['book', 'Notes & stars'],
-  ['themes', 'Five nooks'],
+  ['themes', 'Six nooks'],
 ]
 
 const jsonLd = {

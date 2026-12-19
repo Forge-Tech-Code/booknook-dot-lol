@@ -17,6 +17,7 @@ SCENES = {
     "forest": ("female/hammock-101", "female/mushroom-path-101"),
     "midnight": ("female/floor-tummy-101", "female/armchair-102"),
     "seaside": ("female/coast-dock-102", "female/coast-campfire-103"),
+    "holiday": ("female/holiday-morning-102", "female/holiday-midnight-101"),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)
