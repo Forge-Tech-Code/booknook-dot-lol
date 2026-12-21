@@ -52,7 +52,7 @@ The helpers in `scripts/` are run by hand, and their output is committed:
 uv run -q --with Pillow python3 scripts/build-icons.py   # PNG icons from scripts/icon-source.png
 uv run -q --with Pillow python3 scripts/screens.py                       # raw captures -> public/screens/*.webp
 uv run -q python3 scripts/make-backup.py rows.json                       # library rows -> backup zips (see Screenshots)
-uv run -q --with Pillow python3 scripts/og.py holiday-light              # public/og.png for the default look
+uv run -q --with Pillow python3 scripts/og.py holiday-light              # public/og.jpg for the default look
 ```
 
 Add `?mood=dusk&mode=light` to any page URL to open it in one look. It is applied after mount like the saved
@@ -197,12 +197,11 @@ account screen must never appear in a shot.
 - the moods and their taglines (from `Mood.kt`);
 - the Play URL in `src/siteInfo.js`.
 
-The Play URL is derived from the app's `applicationId` (`dev.forgetech.booknook`), so it is correct before the
-listing is live. It 404s until then.
+The Play listing is live (checked 2026-12-21).
 
 **Placeholder:** the captions in the `PEEK` list. They were drafted here and await the owner's wording.
 
-JSON-LD (`MobileApplication`) claims only what's true. No ratings or reviews.
+JSON-LD (`WebSite` and `MobileApplication` on the home page, `BlogPosting` on posts) claims only what's true. No ratings or reviews.
 
 ## Deployment
 

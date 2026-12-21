@@ -10,24 +10,29 @@ import { POSTS } from '../posts'
 import { useMood } from '../mood'
 import { asset } from '../images'
 
-// The "peek inside" strip: screen name (file slug) and its caption.
+// The "peek inside" strip: screen name (file slug), its caption, and the alt text.
 const PEEK = [
-  ['shelf', 'Spines'],
-  ['stats', 'Your year in stacks'],
-  ['book', 'Notes & stars'],
-  ['themes', 'Six nooks'],
+  ['shelf', 'Spines', 'The Read, Reading and Wishlist shelves, with finished books shown as spines'],
+  ['stats', 'Your year in stacks', 'Reading stats: pages read, books finished each month, and a top 10'],
+  ['book', 'Notes & stars', 'A book’s page with its cover, dates, star rating and notes'],
+  ['themes', 'Six nooks', 'The theme settings, with six painted reading nooks to pick from'],
 ]
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MobileApplication',
-  name: site.name,
-  url: site.url,
-  operatingSystem: 'Android 8.0+',
-  applicationCategory: 'LifestyleApplication',
-  installUrl: site.playUrl,
-  offers: { '@type': 'Offer', price: site.priceValue, priceCurrency: 'USD' },
-  publisher: { '@type': 'Organization', name: site.company, url: site.companyUrl },
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, url: site.url },
+    {
+      '@type': 'MobileApplication',
+      name: site.name,
+      url: site.url,
+      operatingSystem: 'Android 8.0+',
+      applicationCategory: 'LifestyleApplication',
+      installUrl: site.playUrl,
+      offers: { '@type': 'Offer', price: site.priceValue, priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: site.company, url: site.companyUrl },
+    },
+  ],
 }
 
 /** The painting across the top, melting into a blurred copy of itself behind the page. */
@@ -63,7 +68,7 @@ export default function Home() {
             </p>
             <div className="mt-7 flex flex-col items-center gap-3 lg:items-start">
               <PlayButton />
-              <p className="text-sm text-ink-soft">Android 8.0 and up · one-time purchase, no ads</p>
+              <p className="text-sm text-ink-soft">A reading tracker for Android 8.0 and up · one-time purchase, no ads</p>
             </div>
           </div>
           <div className="mx-auto w-56 sm:w-64 lg:w-full">
@@ -81,9 +86,9 @@ export default function Home() {
         <section className="mx-auto max-w-6xl pt-20" aria-labelledby="peek">
           <h2 id="peek" className="px-4 text-center font-display text-3xl text-ink sm:px-6">A peek inside</h2>
           <ul className="peek mt-8">
-            {PEEK.map(([screen, caption]) => (
+            {PEEK.map(([screen, caption, alt]) => (
               <li key={screen}>
-                <Phone screen={screen} alt={caption} sizes="(min-width: 1024px) 240px, 60vw" />
+                <Phone screen={screen} alt={alt} sizes="(min-width: 1024px) 240px, 60vw" />
                 <p className="mt-3 text-center font-display text-lg text-ink-soft">{caption}</p>
               </li>
             ))}

@@ -1,4 +1,4 @@
-"""public/og.png (1200x630 link preview): a mood's painting, its home screen on a phone, and the tagline.
+"""public/og.jpg (1200x630 link preview): a mood's painting, its home screen on a phone, and the tagline.
 No price in it, so a sale never makes it wrong. Pass the site's default look.
 
     uv run -q --with Pillow python3 scripts/og.py holiday-light
@@ -36,5 +36,5 @@ def font(name, size, weight):
 
 d.text((44, 506), "A cozy little reading nook.", font=font("fredoka.ttf", 46, 500), fill="#FFFFFF")
 d.text((44, 570), "BookNook for Android  ·  booknook.lol", font=font("nunito.ttf", 28, 700), fill="#FFE3B8")
-im.save(PUBLIC / "og.png", optimize=True)
-print("public/og.png")
+im.save(PUBLIC / "og.jpg", quality=85, optimize=True)
+print("public/og.jpg")

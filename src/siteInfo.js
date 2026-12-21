@@ -2,7 +2,6 @@
 export const site = {
   name: 'BookNook',
   url: 'https://booknook.lol/',
-  // Fixed by the app's applicationId, so it is right before the listing goes live.
   playUrl: 'https://play.google.com/store/apps/details?id=dev.forgetech.booknook',
   price: '$2.99',
   priceValue: '2.99',

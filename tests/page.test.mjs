@@ -3,7 +3,7 @@ import { test, describe, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import { chromium } from 'playwright'
-import { site, DIST, loadPage, jsonLdBlocks, textOf, isFile, serveDist } from './lib.mjs'
+import { site, DIST, loadPage, nodeOfType, textOf, isFile, serveDist } from './lib.mjs'
 import { site as siteInfo } from '../src/siteInfo.js'
 import { MOODS, DEFAULT_MOOD, DEFAULT_MODE } from '../src/moods.js'
 
@@ -24,7 +24,7 @@ describe('page: BookNook', () => {
   })
 
   test('P05 the structured data claims the real price, and no ratings', () => {
-    const [app] = jsonLdBlocks(loadPage('/').document)
+    const app = nodeOfType(loadPage('/').document, 'MobileApplication')
     assert.equal(`$${app.offers.price}`, siteInfo.price)
     assert.equal(app.installUrl, siteInfo.playUrl)
     assert.equal(app.aggregateRating ?? app.review, undefined)

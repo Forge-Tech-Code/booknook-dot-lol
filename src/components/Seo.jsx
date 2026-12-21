@@ -2,15 +2,15 @@ import { Head } from 'vite-react-ssg'
 import { site } from '../siteInfo'
 
 /** Per-page <head>. index.html keeps only what every page shares. */
-export default function Seo({ title, description, path = '', jsonLd }) {
+export default function Seo({ title, description, path = '', type = 'website', jsonLd }) {
   const url = `${site.url}${path}`
-  const og = `${site.url}og.png`
+  const og = `${site.url}og.jpg`
   return (
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={type} />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

@@ -17,18 +17,29 @@ export default function Post({ post }) {
   const publisher = { '@type': 'Organization', name: site.company, url: site.companyUrl }
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    image: `${site.url}og.png`,
-    mainEntityOfPage: `${site.url}${path}`,
-    author: publisher,
-    publisher,
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        image: `${site.url}og.jpg`,
+        mainEntityOfPage: `${site.url}${path}`,
+        author: publisher,
+        publisher,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Blog', item: `${site.url}blog/` },
+          { '@type': 'ListItem', position: 2, name: post.title },
+        ],
+      },
+    ],
   }
   return (
     <Prose title={post.title} depth={2}>
-      <Seo title={post.title} description={post.description} path={path} jsonLd={jsonLd} />
+      <Seo title={post.title} description={post.description} path={path} type="article" jsonLd={jsonLd} />
       <p className="text-sm text-ink-soft"><time dateTime={post.date}>{postDate(post.date)}</time></p>
       <Body />
       <div className="mt-10 -mx-2 rounded-lg bg-background px-2 py-7 text-center sm:mx-0 sm:px-5">
