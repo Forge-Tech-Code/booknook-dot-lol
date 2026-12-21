@@ -1,5 +1,5 @@
 /**
- * The blog's posts, newest first. Each body is src/posts/<slug>.jsx, registered in src/pages/Post.jsx.
+ * The blog's posts, newest first. `author` is a person's name; without one, a post is by the company. Each body is src/posts/<slug>.jsx, registered in src/pages/Post.jsx.
  * Plain data without JSX, so tests/site.config.mjs can read it too. A new post also needs a line in
  * public/sitemap.xml.
  */
@@ -9,6 +9,7 @@ export const POSTS = [
     title: 'The Poisonwood Bible by Barbara Kingsolver: a review',
     description: 'A personal review of Barbara Kingsolver’s novel about the Price family in the Congo, told by five women, and why it is a book to feel seen in.',
     date: '2026-12-21',
+    author: 'Beka',
   },
   {
     slug: 'reading-goal-you-will-keep',
