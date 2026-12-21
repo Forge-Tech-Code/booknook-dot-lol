@@ -5,6 +5,12 @@
  */
 export const POSTS = [
   {
+    slug: 'the-poisonwood-bible-review',
+    title: 'The Poisonwood Bible by Barbara Kingsolver: a review',
+    description: 'A personal review of Barbara Kingsolver’s novel about the Price family in the Congo, told by five women, and why it is a book to feel seen in.',
+    date: '2026-12-21',
+  },
+  {
     slug: 'reading-goal-you-will-keep',
     title: 'How to set a reading goal you’ll actually keep',
     description: 'Pick a small number, leave room for the bad weeks, and let yourself quit books. A gentle way to read more in the new year.',
