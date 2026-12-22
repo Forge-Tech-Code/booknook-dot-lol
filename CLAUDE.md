@@ -29,7 +29,7 @@ FAQ-style padding to the landing page. The screenshots and the theme picker do t
 source ~/.nvm/nvm.sh        # node 24; /usr/bin/node is an old 18
 npm install
 npm run dev                 # http://localhost:5173
-npm run build               # prerenders every page to dist/
+npm run build               # prerenders every page to dist/, then writes the app's blog feed
 npm test                    # checks dist/, so build first
 npm run preview
 ```
@@ -132,6 +132,11 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
   on `/blog/` follow from the tags in use, so reuse one before adding another.
 - **Never edit a post by Beka**, unless the owner asks for that exact change. The `beka-voice` agent
   (`.claude/agents/`) rewrites the other posts in Beka's voice, and `.claude/hooks/guard-beka.mjs` blocks it from Beka's.
+- `books` lists every book a post names, with its Open Library work and cover (`[]` for none). The app shows an "Add to my
+  wishlist" card where each is first named. Look at each cover: the work's default can be a study guide or a translation. Listing a book never means touching the post's text.
+- `scripts/feed.mjs` runs at the end of `npm run build` and turns the built posts into `dist/blog/feed.json`, which the
+  app downloads. **Installed apps read it: add fields or block types, never remove or rename one.** The build fails on
+  markup the app can't show (images, tables, numbered lists), or on a listed book the post never names.
 - Titles stay within 65 characters and descriptions within 50–165; the tests check both.
 - Posts are dated by hand and go live when `main` deploys. There is no scheduling.
 - Never invent personal stories, reviews or reader quotes. Check book facts on Open Library.

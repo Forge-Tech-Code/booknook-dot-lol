@@ -1,9 +1,12 @@
 /**
  * The blog's posts, newest first. `author` is a person's name, or 'BookNook'. `tag` is one tag; the blog's
  * filter buttons follow from the tags in use. Each body is src/posts/<slug>.jsx, registered in src/pages/Post.jsx.
+ * `books` lists every book the post names, from Open Library; the app shows an "Add to my wishlist" card for each.
  * Plain data without JSX, so tests/site.config.mjs can read it too. A new post also needs a line in
  * public/sitemap.xml.
  */
+const cover = (id) => `https://covers.openlibrary.org/b/id/${id}-L.jpg`
+
 export const POSTS = [
   {
     slug: 'the-poisonwood-bible-review',
@@ -12,6 +15,9 @@ export const POSTS = [
     date: '2026-12-21',
     author: 'Beka',
     tag: 'Book reviews',
+    books: [
+      { title: 'The Poisonwood Bible', authors: ['Barbara Kingsolver'], workKey: '/works/OL1846845W', coverUrl: cover(14817091), publishYear: 1998, pageCount: 576 },
+    ],
   },
   {
     slug: 'reading-goal-you-will-keep',
@@ -20,6 +26,7 @@ export const POSTS = [
     date: '2026-12-21',
     author: 'BookNook',
     tag: 'Tips',
+    books: [],
   },
   {
     slug: 'short-books-for-the-quiet-week',
@@ -28,6 +35,16 @@ export const POSTS = [
     date: '2026-12-21',
     author: 'BookNook',
     tag: 'Reading lists',
+    books: [
+      { title: 'A Christmas Carol', authors: ['Charles Dickens'], workKey: '/works/OL32466W', coverUrl: cover(381654), publishYear: 1843, pageCount: 115 },
+      { title: 'Small Things Like These', authors: ['Claire Keegan'], workKey: '/works/OL23020966W', coverUrl: cover(12408055), publishYear: 2020, pageCount: 110 },
+      { title: '84, Charing Cross Road', authors: ['Helene Hanff'], workKey: '/works/OL3738761W', coverUrl: cover(95718), publishYear: 1970, pageCount: 120 },
+      { title: 'Animal Farm', authors: ['George Orwell'], workKey: '/works/OL1168007W', coverUrl: cover(11261770), publishYear: 1945, pageCount: 130 },
+      { title: 'The Old Man and the Sea', authors: ['Ernest Hemingway'], workKey: '/works/OL63073W', coverUrl: cover(463307), publishYear: 1952, pageCount: 130 },
+      { title: 'Strange Case of Dr Jekyll and Mr Hyde', authors: ['Robert Louis Stevenson'], workKey: '/works/OL24156W', coverUrl: cover(295773), publishYear: 1875, pageCount: 130 },
+      { title: 'Convenience Store Woman', authors: ['Sayaka Murata'], workKey: '/works/OL19744024W', coverUrl: cover(9315164), publishYear: 2018, pageCount: 160 },
+      { title: 'We Have Always Lived in the Castle', authors: ['Shirley Jackson'], workKey: '/works/OL3171087W', coverUrl: cover(11545332), publishYear: 1962, pageCount: 190 },
+    ],
   },
 ]
 

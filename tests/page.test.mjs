@@ -2,9 +2,10 @@
 import { test, describe, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { chromium } from 'playwright'
-import { site, DIST, loadPage, nodeOfType, textOf, isFile, serveDist } from './lib.mjs'
+import { site, DIST, loadPage, nodeOfType, textOf, norm, isFile, serveDist } from './lib.mjs'
 import { site as siteInfo } from '../src/siteInfo.js'
 import { POSTS, TAGS } from '../src/posts.js'
 import { MOODS, DEFAULT_MOOD, DEFAULT_MODE } from '../src/moods.js'
@@ -38,6 +39,20 @@ describe('page: BookNook', () => {
       ...['home', 'shelf', 'stats', 'book', 'themes'].flatMap((s) => [360, 720].map((w) => `screens/${id}-${mode}-${s}-${w}.webp`)),
     ])).filter((f) => !isFile(path.join(DIST, f)))
     assert.deepEqual(missing, [])
+  })
+
+  test('P12 the app\'s feed holds every post, all of its text, and one card per book', () => {
+    const { posts } = JSON.parse(readFileSync(path.join(DIST, 'blog/feed.json'), 'utf8'))
+    assert.deepEqual(posts.map((p) => p.slug), POSTS.map((p) => p.slug))
+    const squash = (s) => norm(s).replace(/\s/g, '')
+    for (const { slug, blocks, books } of posts) {
+      const { document } = loadPage(`/blog/${slug}/`)
+      const text = document.createElement('div')
+      text.innerHTML = blocks.map((b) => b.html ?? '').join('')
+      assert.equal(squash(text.textContent), squash(document.querySelector('[data-post-body]').textContent), slug)
+      assert.deepEqual(blocks.filter((b) => b.type === 'book').map((b) => b.book).sort(), books.map((_, i) => i), slug)
+      for (const a of text.querySelectorAll('a')) assert.match(a.getAttribute('href'), /^https:\/\//, slug)
+    }
   })
 
   test('P11 the beka-voice agent can edit a BookNook post, and nothing by Beka or outside the posts', () => {

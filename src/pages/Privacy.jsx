@@ -16,7 +16,8 @@ export default function Privacy() {
       <h2>If you sign in to sync</h2>
       <ul>
         <li><strong>What is stored:</strong> your email address (or your Google account's email and id), and your
-          library: books, shelves, ratings, notes, photos you took for covers, and your app settings (theme, shelf order).</li>
+          library: books, shelves, ratings, notes, photos you took for covers, and your app settings (theme, shelf order,
+          reading goal).</li>
         <li><strong>Where:</strong> a Supabase project hosted in the EU (Frankfurt). Each account can only read its own
           rows; this is enforced by the database (row level security), not just the app.</li>
         <li><strong>What is not collected:</strong> no analytics, no advertising ids, no tracking, no contacts or
@@ -24,6 +25,8 @@ export default function Privacy() {
         <li><strong>Who else sees it:</strong> nobody, unless you share your wishlist (below). Supabase processes the data on BookNook's behalf. Searches,
           barcode lookups and cover images go to <a href="https://openlibrary.org">Open Library</a>, which sees the
           search, not who you are.</li>
+        <li><strong>The blog in the app:</strong> opening it downloads the posts from booknook.lol, which is hosted by GitHub.
+          Nothing about you or your books is sent.</li>
       </ul>
 
       <h2>If you share your wishlist</h2>

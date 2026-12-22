@@ -43,7 +43,7 @@ export default function Post({ post }) {
     <Prose title={post.title} depth={2}>
       <Seo title={post.title} description={post.description} path={path} type="article" jsonLd={jsonLd} />
       <p className="text-sm text-ink-soft">By {post.author}, <time dateTime={post.date}>{postDate(post.date)}</time> · {post.tag}</p>
-      <Body />
+      <div data-post-body><Body /></div>
       <div className="mt-10 -mx-2 rounded-lg bg-background px-2 py-7 text-center sm:mx-0 sm:px-5">
         <p className="!mt-0 mb-5 font-display text-xl text-ink">BookNook is a cozy little place to keep the books you read.</p>
         <PlayButton />

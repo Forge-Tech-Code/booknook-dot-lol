@@ -40,7 +40,7 @@ def look(mood, mode):
     sh("rm", "-f", "/sdcard/Download/*.zip")
     subprocess.run([ADB, "push", str(WORK / f"backup-{mood}-{mode}.zip"), "/sdcard/Download/"], capture_output=True)
     sh("am", "force-stop", PKG); sh("monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(3)
-    tap("^Settings$"); time.sleep(1.2); swipe(2000, 400, 300); time.sleep(1)
+    tap("^Menu"); tap("^Settings$"); time.sleep(1.2); swipe(2000, 400, 300); time.sleep(1)
     tap("^Import$"); time.sleep(2)
     f = f"^backup-{mood}-{mode}\\.zip$"
     if not find(f):
@@ -54,10 +54,10 @@ def look(mood, mode):
     shot(f"{pre}-home")
     swipe(1700, 1100); time.sleep(2); shot(f"{pre}-shelf")
     swipe(600, 1800, 300); time.sleep(1)
-    tap("Reading stats"); time.sleep(2.5); swipe(2000, 600, 1500); time.sleep(2); shot(f"{pre}-stats")
+    tap("^Menu"); tap("Reading stats"); time.sleep(2.5); swipe(2000, 600, 1500); time.sleep(2); shot(f"{pre}-stats")
     tap("^Pachinko$"); time.sleep(4); shot(f"{pre}-book")
     back(); back()
-    tap("^Settings$"); time.sleep(2); shot(f"{pre}-themes")
+    tap("^Menu"); tap("^Settings$"); time.sleep(2); shot(f"{pre}-themes")
 
 looks = [a.split(":") for a in sys.argv[1:]] or [(m, d) for m in ["dusk", "rainy_cafe", "forest", "midnight", "seaside", "holiday"] for d in ["light", "dark"]]
 for m, d in looks:
