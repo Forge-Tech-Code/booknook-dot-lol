@@ -27,7 +27,7 @@ export default function Post({ post }) {
         datePublished: post.date,
         image: `${site.url}og.jpg`,
         mainEntityOfPage: `${site.url}${path}`,
-        author: post.author ? { '@type': 'Person', name: post.author } : publisher,
+        author: post.author === site.name ? { '@type': 'Organization', name: site.name, url: site.url } : { '@type': 'Person', name: post.author },
         publisher,
       },
       {
@@ -42,7 +42,7 @@ export default function Post({ post }) {
   return (
     <Prose title={post.title} depth={2}>
       <Seo title={post.title} description={post.description} path={path} type="article" jsonLd={jsonLd} />
-      <p className="text-sm text-ink-soft">{post.author && `By ${post.author}, `}<time dateTime={post.date}>{postDate(post.date)}</time></p>
+      <p className="text-sm text-ink-soft">By {post.author}, <time dateTime={post.date}>{postDate(post.date)}</time> · {post.tag}</p>
       <Body />
       <div className="mt-10 -mx-2 rounded-lg bg-background px-2 py-7 text-center sm:mx-0 sm:px-5">
         <p className="!mt-0 mb-5 font-display text-xl text-ink">BookNook is a cozy little place to keep the books you read.</p>

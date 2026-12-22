@@ -2,9 +2,11 @@
 import { test, describe, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 import { chromium } from 'playwright'
 import { site, DIST, loadPage, nodeOfType, textOf, isFile, serveDist } from './lib.mjs'
 import { site as siteInfo } from '../src/siteInfo.js'
+import { POSTS, TAGS } from '../src/posts.js'
 import { MOODS, DEFAULT_MOOD, DEFAULT_MODE } from '../src/moods.js'
 
 const pages = site.pages.map((p) => ({ ...p, ...loadPage(p.path) }))
@@ -36,6 +38,16 @@ describe('page: BookNook', () => {
       ...['home', 'shelf', 'stats', 'book', 'themes'].flatMap((s) => [360, 720].map((w) => `screens/${id}-${mode}-${s}-${w}.webp`)),
     ])).filter((f) => !isFile(path.join(DIST, f)))
     assert.deepEqual(missing, [])
+  })
+
+  test('P11 the beka-voice agent can edit a BookNook post, and nothing by Beka or outside the posts', () => {
+    const root = path.resolve(import.meta.dirname, '..')
+    const guard = (input) => spawnSync(process.execPath, [path.join(root, '.claude/hooks/guard-beka.mjs')], { input }).status
+    const edit = (file) => guard(JSON.stringify({ tool_input: { file_path: path.join(root, file) } }))
+    for (const { slug, author } of POSTS) assert.equal(edit(`src/posts/${slug}.jsx`), author === 'Beka' ? 2 : 0, slug)
+    assert.equal(edit('src/posts.js'), 2)
+    assert.equal(edit('src/posts/unlisted.jsx'), 2)
+    assert.equal(guard('not json'), 2)
   })
 })
 
@@ -113,6 +125,19 @@ describe('page: BookNook in the browser', () => {
     assert.deepEqual(await look(page), ['seaside', 'light', saved])
     await page.goto(`${server.origin}/privacy/`, { waitUntil: 'networkidle' })
     assert.deepEqual(await look(page), ['seaside', 'light', saved])
+    await context.close()
+  })
+
+  test('P10 every post has an author and a tag, and the blog filters by tag', async () => {
+    for (const p of POSTS) assert.ok(p.author && p.tag, p.slug)
+    const { page, context } = await visit('/blog/')
+    const titles = () => page.locator('.post-card h2').allTextContents()
+    for (const tag of TAGS) {
+      await page.getByRole('button', { name: tag, exact: true }).click()
+      assert.deepEqual(await titles(), POSTS.filter((p) => p.tag === tag).map((p) => p.title), tag)
+    }
+    await page.getByRole('button', { name: 'All', exact: true }).click()
+    assert.equal((await titles()).length, POSTS.length)
     await context.close()
   })
 

@@ -125,9 +125,13 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 ## Blog
 
-- `src/posts.js` lists the posts (slug, title, description, date), newest first. Each body is `src/posts/<slug>.jsx`.
+- `src/posts.js` lists the posts (slug, title, description, date, author, tag), newest first. Each body is `src/posts/<slug>.jsx`.
 - A new post needs: an entry in `src/posts.js`, its body, a line in `BODIES` in `src/pages/Post.jsx`, and a line in
   `public/sitemap.xml` (`lastmod` can't be in the future). Routes and tests follow from `src/posts.js`.
+- `author` is a person, or `BookNook`. Each post has one `tag` (Tips, Book reviews, Reading lists); the filter buttons
+  on `/blog/` follow from the tags in use, so reuse one before adding another.
+- **Never edit a post by Beka**, unless the owner asks for that exact change. The `beka-voice` agent
+  (`.claude/agents/`) rewrites the other posts in Beka's voice, and `.claude/hooks/guard-beka.mjs` blocks it from Beka's.
 - Titles stay within 65 characters and descriptions within 50–165; the tests check both.
 - Posts are dated by hand and go live when `main` deploys. There is no scheduling.
 - Never invent personal stories, reviews or reader quotes. Check book facts on Open Library.
