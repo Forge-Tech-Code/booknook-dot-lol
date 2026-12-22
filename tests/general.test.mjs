@@ -1,9 +1,9 @@
 // General checks that apply to any static page: SEO basics, accessibility
 // basics, broken links and assets, structured data, robots and sitemap.
 // What differs per site (domain, pages, languages) is in site.config.mjs.
-// This copy adds to the one in word-and-rijec-dot-com: per page `minText`,
-// `minDescription` and `jsonLd: false`, and an empty `origin` (no domain yet),
-// which skips the checks that need one.
+// Per page, `minText`, `minDescription` and `jsonLd: false` relax a check. An
+// empty `origin` (no domain yet) skips the checks that need one.
+// This file, browser.test.mjs and lib.mjs are the same in every site's repo.
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -99,7 +99,7 @@ for (const page of site.pages) {
 
     test('12 every in-page #link points at an element that exists', () => {
       for (const a of document.querySelectorAll('a[href^="#"]')) {
-        const id = a.getAttribute('href').slice(1)
+        const id = decodeURIComponent(a.getAttribute('href').slice(1))
         if (!id) continue
         assert.ok(document.getElementById(id), `link to #${id} ("${textOf(a)}") has no target`)
       }
@@ -175,20 +175,26 @@ describe('general: site files', () => {
   })
 
   test('19 sitemap lists exactly the indexable pages, with valid lastmod dates', { skip: noDomain }, () => {
-    const xml = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
+    let xml = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
     const { document } = parseHTML(xml)
-    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()).sort()
+    let locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+    // A sitemap index (Hugo, one per language) lists sitemaps: read those.
+    if (xml.includes('<sitemapindex')) {
+      xml = locs.map((l) => readFileSync(path.join(DIST, new URL(l).pathname), 'utf8')).join('')
+      locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+    }
+    locs.sort()
     const expected = site.pages.filter((p) => p.indexable).map((p) => pageUrl(p.path)).sort()
     assert.deepEqual(locs, expected)
     const today = new Date().toISOString().slice(0, 10)
     for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
-      assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/)
-      assert.ok(m[1] <= today, `lastmod ${m[1]} is in the future`)
+      assert.match(m[1], /^\d{4}-\d{2}-\d{2}(T[\d:]+([+-]\d{2}:\d{2}|Z))?$/)
+      assert.ok(m[1].slice(0, 10) <= today, `lastmod ${m[1]} is in the future`)
     }
     assert.ok(document, 'sitemap.xml does not parse')
   })
 
-  test('20 CNAME holds the bare production domain', { skip: noDomain }, () => {
+  test('20 CNAME holds the bare production domain', { skip: noDomain || (site.cname === false && 'the domain is set in the repo settings') }, () => {
     assert.equal(readFileSync(path.join(DIST, 'CNAME'), 'utf8').trim(), new URL(site.origin).host)
   })
 
@@ -211,5 +217,30 @@ describe('general: site files', () => {
     const { document } = parseHTML(readFileSync(path.join(DIST, '404.html'), 'utf8'))
     assert.match(document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '', /noindex/)
     assert.equal(document.querySelector('meta[http-equiv="refresh" i]'), null, 'a redirect turns the 404 into a soft 404')
+  })
+
+  test('25 no two indexable pages in a language share a title or a description', () => {
+    const seen = new Map()
+    for (const p of site.pages.filter((p) => p.indexable)) {
+      const { document } = loadPage(p.path)
+      for (const v of [textOf(document.querySelector('head title')), meta(document, 'description')]) {
+        const key = `${p.lang}: ${v}`
+        assert.ok(!seen.has(key), `${p.path} and ${seen.get(key)} share "${v}"`)
+        seen.set(key, p.path)
+      }
+    }
+  })
+
+  test('26 every link to this site by its full address leads to a page that exists', { skip: noDomain }, () => {
+    for (const p of site.pages) {
+      for (const a of loadPage(p.path).document.querySelectorAll('a[href]')) {
+        const href = a.getAttribute('href')
+        if (!href.startsWith(site.origin + '/') && href !== site.origin) continue
+        const { pathname, search, hash } = new URL(href)
+        const file = localTarget('/', pathname + search + hash)
+        // A folder without its slash is fine: the host redirects it.
+        assert.ok(isFile(file) || isFile(path.join(file, 'index.html')), `${p.path} links to ${href}, which is not in the build`)
+      }
+    }
   })
 })

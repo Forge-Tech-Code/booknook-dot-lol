@@ -85,7 +85,8 @@ export default function Home() {
 
         <section className="mx-auto max-w-6xl pt-20" aria-labelledby="peek">
           <h2 id="peek" className="px-4 text-center font-display text-3xl text-ink sm:px-6">A peek inside</h2>
-          <ul className="peek mt-8">
+          {/* Focusable, so a keyboard can scroll it sideways on a phone. */}
+          <ul className="peek mt-8" tabIndex={0} aria-labelledby="peek">
             {PEEK.map(([screen, caption, alt]) => (
               <li key={screen}>
                 <Phone screen={screen} alt={alt} sizes="(min-width: 1024px) 240px, 60vw" />
