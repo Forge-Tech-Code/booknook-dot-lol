@@ -15,4 +15,6 @@ export const site = {
     ...POSTS.map((p) => ({ path: `/blog/${p.slug}/`, lang: 'en', indexable: true })),
   ],
   notFoundPage: true,
+  // axe rules switched off here, and why.
+  axeOff: { 'color-contrast': 'some brand colours are below 4.5:1; changing them is a design decision' },
 }

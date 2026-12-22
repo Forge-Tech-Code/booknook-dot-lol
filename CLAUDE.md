@@ -38,8 +38,8 @@ npm run preview
 read the **built** site, so build first. Locally, `CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the
 Playwright browser download.
 
-- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in the four app sites. They come from
-  `../word-and-rijec-dot-com`, with a few per-page settings added to `general.test.mjs`.
+- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all ten sites, `forge-tech-dot-dev`
+  included: a change to one goes in all of them.
 - `tests/page.test.mjs` holds this site's own rules. `tests/site.config.mjs` holds its pages and domain: a new
   page needs a line there.
 - When a test fails, fix the page, not the test, unless the rule itself changed.
