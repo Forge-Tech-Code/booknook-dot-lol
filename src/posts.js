@@ -9,6 +9,15 @@ const cover = (id) => `https://covers.openlibrary.org/b/id/${id}-L.jpg`
 
 export const POSTS = [
   {
+    slug: 'how-i-made-reading-a-daily-habit',
+    title: 'How I made reading a daily habit',
+    description: 'Becoming a regular reader doesn’t mean you need to carve out loads of time each day to read 50 pages. I started with just a few pages a day, usually before bed.',
+    date: '2026-12-28',
+    author: 'Beka',
+    tag: 'Tips',
+    books: [],
+  },
+  {
     slug: 'the-poisonwood-bible-review',
     title: 'The Poisonwood Bible by Barbara Kingsolver: a review',
     description: 'A personal review of Barbara Kingsolver’s novel about the Price family in the Congo, told by five women, and why it is a book to feel seen in.',

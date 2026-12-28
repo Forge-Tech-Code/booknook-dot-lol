@@ -3,11 +3,13 @@ import PlayButton from '../components/PlayButton'
 import Seo from '../components/Seo'
 import { site } from '../siteInfo'
 import { postDate } from '../posts'
+import DailyHabit from '../posts/how-i-made-reading-a-daily-habit'
 import ReadingGoal from '../posts/reading-goal-you-will-keep'
 import ShortBooks from '../posts/short-books-for-the-quiet-week'
 import PoisonwoodBible from '../posts/the-poisonwood-bible-review'
 
 const BODIES = {
+  'how-i-made-reading-a-daily-habit': DailyHabit,
   'reading-goal-you-will-keep': ReadingGoal,
   'short-books-for-the-quiet-week': ShortBooks,
   'the-poisonwood-bible-review': PoisonwoodBible,
