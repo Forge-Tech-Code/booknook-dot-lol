@@ -112,10 +112,10 @@ export const MOODS = [
   },
 ]
 
-// The season's look, until 7 January 2027; then back to 'forest' and 'dark'.
+// The season's look: Holiday Nook at night (New Year's fireworks), until 7 January 2027; then 'forest' (the mode stays 'dark').
 export const DEFAULT_MOOD = 'holiday'
 /** 'system' | 'light' | 'dark'. */
-export const DEFAULT_MODE = 'light'
+export const DEFAULT_MODE = 'dark'
 export const moodById = (id) => MOODS.find((m) => m.id === id) ?? MOODS.find((m) => m.id === DEFAULT_MOOD)
 
 const kebab = (k) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
