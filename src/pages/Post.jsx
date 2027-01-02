@@ -1,6 +1,7 @@
 import Layout from '../components/Layout'
 import PlayButton from '../components/PlayButton'
 import PostList from '../components/PostList'
+import ReviewInvite from '../components/ReviewInvite'
 import Seo from '../components/Seo'
 import { asset } from '../images'
 import { site } from '../siteInfo'
@@ -70,6 +71,7 @@ export default function Post({ post }) {
         <section aria-labelledby="more" className="mx-auto mt-16 max-w-4xl">
           <h2 id="more" className="mb-6 font-display text-2xl font-medium text-ink">More from the nook</h2>
           <PostList posts={more} depth={2} as="h3" />
+          <ReviewInvite className="mt-8 text-center" />
         </section>
       </main>
     </Layout>
