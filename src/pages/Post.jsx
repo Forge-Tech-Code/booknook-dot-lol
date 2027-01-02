@@ -1,8 +1,10 @@
-import Prose from '../components/Prose'
+import Layout from '../components/Layout'
 import PlayButton from '../components/PlayButton'
+import PostList from '../components/PostList'
 import Seo from '../components/Seo'
+import { asset } from '../images'
 import { site } from '../siteInfo'
-import { postDate } from '../posts'
+import { POSTS, postDate } from '../posts'
 import DailyHabit from '../posts/how-i-made-reading-a-daily-habit'
 import ReadingGoal from '../posts/reading-goal-you-will-keep'
 import ShortBooks from '../posts/short-books-for-the-quiet-week'
@@ -43,16 +45,33 @@ export default function Post({ post }) {
       },
     ],
   }
+  // A post about one book shows its cover, from public/covers/<slug>.webp.
+  const book = post.books.length === 1 ? post.books[0] : null
+  const more = POSTS.filter((p) => p !== post).slice(0, 2)
   return (
-    <Prose title={post.title} depth={2}>
+    <Layout depth={2}>
       <Seo title={post.title} description={post.description} path={path} type="article" jsonLd={jsonLd} />
-      <p className="text-sm text-ink-soft">By {post.author}, <time dateTime={post.date}>{postDate(post.date)}</time> · {post.tag}</p>
-      <div data-post-body><Body /></div>
-      <div className="mt-10 -mx-2 rounded-lg bg-background px-2 py-7 text-center sm:mx-0 sm:px-5">
-        <p className="!mt-0 mb-5 font-display text-xl text-ink">BookNook is a cozy little place to keep the books you read.</p>
-        <PlayButton />
-      </div>
-      <p><a href="../">More from the nook</a></p>
-    </Prose>
+      <main className="px-4 pt-10 sm:px-6 sm:pt-16">
+        <article className="post">
+          <header className="post-head">
+            {book && <img src={asset(`covers/${post.slug}.webp`, 2)} alt={`The cover of ${book.title}`} width="400" height="600" className="post-cover" />}
+            <div>
+              <p className="font-bold text-primary">{post.tag}</p>
+              <h1 className="post-title">{post.title}</h1>
+              <p className="mt-4 text-ink-soft">By {post.author} · <time dateTime={post.date}>{postDate(post.date)}</time></p>
+            </div>
+          </header>
+          <div data-post-body className="post-body"><Body /></div>
+        </article>
+        <aside className="mx-auto mt-16 max-w-[38rem] rounded-lg bg-surface px-5 py-8 text-center shadow-soft">
+          <p className="mb-5 font-display text-xl text-ink [text-wrap:balance]">BookNook is a cozy little place to keep the books you read.</p>
+          <PlayButton />
+        </aside>
+        <section aria-labelledby="more" className="mx-auto mt-16 max-w-4xl">
+          <h2 id="more" className="mb-6 font-display text-2xl font-medium text-ink">More from the nook</h2>
+          <PostList posts={more} depth={2} as="h3" />
+        </section>
+      </main>
+    </Layout>
   )
 }

@@ -22,8 +22,9 @@ export default function Body() {
       <p>
         There are a few things that stood out to me and resonated with my own inner workings:
       </p>
+      <h2>What is the purpose of a human life?</h2>
       <p>
-        <strong>What is the purpose of a human life?</strong> Once we are stripped of the meaning we’ve given ourselves
+        Once we are stripped of the meaning we’ve given ourselves
         through our jobs, families and ambitions, how is life truly meant to be lived? Haushofer explores this through
         the balance between doing what is necessary for survival and finding joy in the small things. Chopping firewood,
         milking the cow, preparing hay, planting potatoes and beans – there is always work to be done. But then there
@@ -32,16 +33,18 @@ export default function Body() {
         of everything she once had and suddenly finds herself living a life richer and more turbulent than anything she
         could have imagined.
       </p>
+      <h2>In times of desperation, what keeps us going?</h2>
       <p>
-        <strong>In times of desperation, what keeps us going?</strong> Haushofer reflects on this often, particularly
+        Haushofer reflects on this often, particularly
         during moments of grief-stricken loneliness, fear of the unknown and absolute physical exhaustion. For much of
         the story, she stays alive for the animals, knowing that her death would mean theirs too. Keeping them alive
         keeps her alive. But what happens when they are gone? She still gets up, chops wood, tends to the potatoes and
         writes her report. Staying alive simply for the sake of being alive is a depth of human experience that perhaps
         only some of us have ever known.
       </p>
+      <h2>Woman, man, animal, nature – is there a difference?</h2>
       <p>
-        <strong>Woman, man, animal, nature – is there a difference?</strong> After months of living in solitude behind
+        After months of living in solitude behind
         the wall, the lines between living things begin to blur. She no longer sees the animals simply as animals, but
         as individuals with their own personalities, needs and ways of experiencing the world. They become her best
         friends and true companions. As she works the fields and walks through the forests, she is keenly aware that she
@@ -55,8 +58,9 @@ export default function Body() {
         that once defined her life. She no longer has to live according to anyone else’s idea of who she should be. Once
         again, when everything else is stripped away, perhaps we are not so different after all.
       </p>
+      <h2>What is loneliness, and what is being alone?</h2>
       <p>
-        <strong>What is loneliness, and what is being alone?</strong> Early on, she admits that she is glad she was left
+        Early on, she admits that she is glad she was left
         there alone rather than with her friends. While other humans might bring comfort, she also knows they would
         bring friction and the need to accommodate one another. Without them, she can truly be herself, perhaps more
         than she ever has been. How many of us truly know who we are without the influence of external factors such as

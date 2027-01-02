@@ -79,7 +79,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 - `/privacy/`, `/terms/` and `/delete-account/` sit one directory down (blog posts two), so their `./` paths break. Two fixes cover this:
   - The `onPageRendered` hook in `vite.config.js` rewrites Vite's own `./` refs to `../`.
   - Our own references to `public/` go through `asset(path, depth)` and `prefix(depth)` in `src/images.js`.
-- `Layout` takes `depth`. `Prose` (legal pages and posts) passes its own on, 1 by default.
+- `Layout` takes `depth`. `Prose` (legal pages) passes its own on, 1 by default. Posts pass 2.
 - **Never write a root-relative `/…` path.**
 
 ## Theme: the app's moods
@@ -128,6 +128,9 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 - `src/posts.js` lists the posts (slug, title, description, date, author, tag), newest first. Each body is `src/posts/<slug>.jsx`.
 - A new post needs: an entry in `src/posts.js`, its body, a line in `BODIES` in `src/pages/Post.jsx`, and a line in
   `public/sitemap.xml` (`lastmod` can't be in the future). Routes and tests follow from `src/posts.js`.
+- A post with exactly one book shows its cover at the top, so it also needs `public/covers/<slug>.webp` (about 2:3, at most 400px
+  wide, from Open Library). It is kept here because the page may load nothing from another origin.
+- Posts have their own reading layout: `src/pages/Post.jsx` and `.post-*` in `src/index.css`. The first paragraph is set larger by CSS.
 - `author` is a person, or `BookNook`. Each post has one `tag` (Tips, Book reviews, Reading lists); the filter buttons
   on `/blog/` follow from the tags in use, so reuse one before adding another.
 - **Never edit a post by Beka**, unless the owner asks for that exact change. The `beka-voice` agent

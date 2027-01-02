@@ -1,6 +1,6 @@
 import Layout from './Layout'
 
-/** A legal page or a blog post: one card of readable prose. `depth` = directories below the root. */
+/** A legal page: one card of readable prose. `depth` = directories below the root. */
 export default function Prose({ title, depth = 1, children }) {
   return (
     <Layout depth={depth}>
