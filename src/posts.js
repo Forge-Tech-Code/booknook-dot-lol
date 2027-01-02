@@ -9,6 +9,17 @@ const cover = (id) => `https://covers.openlibrary.org/b/id/${id}-L.jpg`
 
 export const POSTS = [
   {
+    slug: 'the-wall-review',
+    title: 'The Wall by Marlen Haushofer: a review',
+    description: 'A personal review of Marlen Haushofer’s novel about a woman cut off by an invisible wall in the Austrian mountains, and what it asks about being alone.',
+    date: '2027-01-02',
+    author: 'Beka',
+    tag: 'Book reviews',
+    books: [
+      { title: 'The Wall', authors: ['Marlen Haushofer'], workKey: '/works/OL2756289W', coverUrl: cover(15255786), publishYear: 1963, pageCount: 244 },
+    ],
+  },
+  {
     slug: 'how-i-made-reading-a-daily-habit',
     title: 'How I made reading a daily habit',
     description: 'Becoming a regular reader doesn’t mean you need to carve out loads of time each day to read 50 pages. I started with just a few pages a day, usually before bed.',
